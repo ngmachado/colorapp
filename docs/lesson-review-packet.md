@@ -18,7 +18,7 @@ Please review six short introductory colour lessons and their adjacent demonstra
 
 ## 1. Foundations
 
-Screen: [Theory — Foundations](https://colorapp-taupe.vercel.app/theory#foundations). DOM section: `#foundations`; source: `content/curriculum/lessons.yaml`, topic `foundations`.
+Screen: [Theory — Foundations](https://supercolour.app/theory#foundations). DOM section: `#foundations`; source: `content/curriculum/lessons.yaml`, topic `foundations`.
 
 **Objective (header):** Explain why a colour needs a viewing context, not just a name or a hex code.
 
@@ -65,7 +65,7 @@ Disposition: pending.
 
 ## 2. Representing colour
 
-Screen: [Theory — Representing colour](https://colorapp-taupe.vercel.app/theory#representing-colour). DOM section: `#representing-colour`; source: `content/curriculum/lessons.yaml`, topic `representing-colour`.
+Screen: [Theory — Representing colour](https://supercolour.app/theory#representing-colour). DOM section: `#representing-colour`; source: `content/curriculum/lessons.yaml`, topic `representing-colour`.
 
 **Objective (header):** Distinguish colour measurement, display encoding and perceptual editing.
 
@@ -119,7 +119,7 @@ Disposition: pending.
 
 ## 3. Perception and context
 
-Screen: [Theory — Perception and context](https://colorapp-taupe.vercel.app/theory#perception). DOM section: `#perception`; source: `content/curriculum/lessons.yaml`, topic `perception`.
+Screen: [Theory — Perception and context](https://supercolour.app/theory#perception). DOM section: `#perception`; source: `content/curriculum/lessons.yaml`, topic `perception`.
 
 **Objective (header):** Separate the stimulus on the screen from the appearance you judge.
 
@@ -162,7 +162,7 @@ Disposition: pending.
 
 ## 4. Designing with colour
 
-Screen: [Theory — Designing with colour](https://colorapp-taupe.vercel.app/theory#designing). DOM section: `#designing`; source: `content/curriculum/lessons.yaml`, topic `designing`.
+Screen: [Theory — Designing with colour](https://supercolour.app/theory#designing). DOM section: `#designing`; source: `content/curriculum/lessons.yaml`, topic `designing`.
 
 **Objective (header):** Use palette structures as starting points and evaluate hierarchy, proportion and accessibility separately.
 
@@ -209,7 +209,7 @@ Disposition: pending.
 
 ## 5. Colour in production
 
-Screen: [Theory — Colour in production](https://colorapp-taupe.vercel.app/theory#production). DOM section: `#production`; source: `content/curriculum/lessons.yaml`, topic `production`.
+Screen: [Theory — Colour in production](https://supercolour.app/theory#production). DOM section: `#production`; source: `content/curriculum/lessons.yaml`, topic `production`.
 
 **Objective (header):** Explain why a hex code alone cannot specify a reliable printed or textile match.
 
@@ -262,7 +262,7 @@ Disposition: pending.
 
 ## 6. History and culture
 
-Screen: [Theory — History and culture](https://colorapp-taupe.vercel.app/theory#history). DOM section: `#history`; source: `content/curriculum/lessons.yaml`, topic `history`.
+Screen: [Theory — History and culture](https://supercolour.app/theory#history). DOM section: `#history`; source: `content/curriculum/lessons.yaml`, topic `history`.
 
 **Objective (header):** Distinguish a historical author's claim, a cultural association and a modern colour calculation.
 
@@ -298,9 +298,9 @@ Disposition: pending.
 1. Theory, after lesson 2: Dimensions. Unlock hue, change it, then switch “Read in space” to HSL. Verify descriptions of conversion, gamut and white points.
 2. Theory, after lesson 3: surrounding-colour exercise. Answer before revealing identical #808080 centres; compare on the same background. Check that wording does not promise every observer experiences the same effect.
 3. Theory, after lesson 4: structure rows. Check they are labelled as app recipes rather than historical or universal harmony laws.
-4. [Laboratory](https://colorapp-taupe.vercel.app/lab?hex=c43d37,e6c84f,3869a6): open Proportions, enter 7, 2, 1 and reverse. Check distinction between relative area, placement and perceived prominence. Open Contrast and inspect pair-specific wording and simulation limits.
-5. [Chevreul’s system](https://colorapp-taupe.vercel.app/dictionary/chevreul-circle): read Source and Scope, inspect the diagram, then Meaning. Follow red + green into the Laboratory; verify provenance survives, and the screen values are not presented as historical measurements. Also open Wheel → Load set and select a Chevreul pair.
-6. [Historical records](https://colorapp-taupe.vercel.app/theory#traditions): confirm that systems, vocabulary and layering are not presented as equivalent scientific models.
+4. [Laboratory](https://supercolour.app/lab?hex=c43d37,e6c84f,3869a6): open Proportions, enter 7, 2, 1 and reverse. Check distinction between relative area, placement and perceived prominence. Open Contrast and inspect pair-specific wording and simulation limits.
+5. [Chevreul’s system](https://supercolour.app/dictionary/chevreul-circle): read Source and Scope, inspect the diagram, then Meaning. Follow red + green into the Laboratory; verify provenance survives, and the screen values are not presented as historical measurements. Also open Wheel → Load set and select a Chevreul pair.
+6. [Historical records](https://supercolour.app/theory#traditions): confirm that systems, vocabulary and layering are not presented as equivalent scientific models.
 
 Chevreul source-image checks and display decisions: [source notes](chevreul-source-notes.md). Those checks do not substitute for specialist review.
 

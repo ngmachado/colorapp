@@ -95,7 +95,7 @@ Vercel builds omit the embedded Postgres package from function traces and requir
 
 Use **Import Library JSON** in the Library to merge a downloaded browser Library or the saved palettes and colours from an account export. Imports preserve names, locks, source IDs, seeds and proportions. They never replace existing items, skip exact palette duplicates and repeated colour record IDs, and reject malformed files before writing. The maximum file size is 2 MiB, with up to 200 palettes and 200 colours in the destination. Account imports do not restore identity, credentials or arbitrary projects. Browser imports stay on the current device; account imports belong to the signed-in user. Keep backups before clearing site data.
 
-Social metadata defaults to `https://colorapp-taupe.vercel.app/`. Set `SITE_URL` to override it when moving to another domain. The app includes an SVG browser icon, ICO fallback, Apple touch icon, and a generated Open Graph image shared by Twitter cards. `robots.txt` blocks account, Library, sign-in and API paths; preview deployments disallow all crawling. Private pages also carry noindex metadata. Robots rules are indexing guidance, not access control.
+Social metadata and the API and MCP examples default to `https://supercolour.app/`. Set `SITE_URL` to override it (a self-hosted copy should). The app includes an SVG browser icon, ICO fallback, Apple touch icon, and a generated Open Graph image shared by Twitter cards. `robots.txt` blocks account, Library, sign-in and API paths; preview deployments disallow all crawling. Private pages also carry noindex metadata. Robots rules are indexing guidance, not access control.
 
 ## License
 
