@@ -26,6 +26,12 @@ import {
 
 export const dynamic = 'force-dynamic';
 
+/** The tab names the record: "朱砂 · Super Colour". */
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const r = knowledge().record((await params).id);
+  return { title: r ? recordTitle(r) : 'Dictionary' };
+}
+
 const TABS = [
   ['source', 'Source'],
   ['values', 'Values'],
@@ -82,6 +88,8 @@ export default async function Entry({ params }: { params: Promise<{ id: string }
         }))
         .filter((p) => p.conceptId !== id)
         .sort((a, b) => a.distance - b.distance)
+        // One entry per colour: a record with two documented values shows its closer one, not both.
+        .filter((p, i, all) => all.findIndex((q) => q.conceptId === p.conceptId) === i)
         .slice(0, 5)
     : [];
   void nearestPoint;

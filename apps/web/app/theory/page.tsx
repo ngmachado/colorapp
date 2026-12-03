@@ -10,6 +10,7 @@ import { curriculum } from '@/lib/curriculum';
 import { namePoints } from '@/lib/palette-names';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Understanding colour' };
 
 type Params = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);

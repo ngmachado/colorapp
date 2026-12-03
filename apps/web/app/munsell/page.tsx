@@ -17,7 +17,7 @@ import { labFromHexes } from '@/lib/lab-links';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Munsell reference · Super Colour',
+  title: 'Munsell reference',
   description:
     'Nearest tabulated samples of the 1943 Munsell renotation for an sRGB colour, with the conditions of the comparison, and the tabulated value for a notation.',
 };

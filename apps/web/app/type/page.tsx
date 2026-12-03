@@ -9,7 +9,7 @@ import { readTypeState, writeTypeState } from '@/lib/type-state';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Type laboratory · Super Colour',
+  title: 'Type laboratory',
   description:
     'Set a palette in an open-licence face at real sizes, read the face’s metrics from its file, and check measure, spacing and contrast against documented sources.',
 };

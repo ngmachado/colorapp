@@ -358,7 +358,7 @@ export function SpaceMap({
               ))}
             </div>
             <p className="mt-2 text-xs text-[var(--muted)]" data-testid="space-shown">
-              {shown} shown{band ? `, ${inBand} within L ±${BAND} of ${l.toFixed(2)}` : ''}.
+              {shown} values shown{band ? `, ${inBand} within L ±${BAND} of ${l.toFixed(2)}` : ''}.
             </p>
           </section>
           <section>

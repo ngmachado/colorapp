@@ -5,7 +5,7 @@ import { namePoints } from '@/lib/palette-names';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Image colours · Super Colour',
+  title: 'Image colours',
   description:
     'Extract the main colours of an image in your browser, with their proportions, and open them in the Laboratory. Nothing is uploaded; pixels are never renamed as historical colours.',
 };

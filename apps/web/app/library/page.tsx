@@ -1,4 +1,4 @@
-export const metadata = { robots: { index: false, follow: false } };
+export const metadata = { title: 'Library', robots: { index: false, follow: false } };
 import { colour, toHex } from '@sca/colour-engine';
 import { revalidatePath } from 'next/cache';
 import Link from 'next/link';

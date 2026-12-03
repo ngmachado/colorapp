@@ -6,10 +6,10 @@ import * as s from './schema';
 export async function findOrCreateUser(db: Db, email: string, name?: string) {
   const existing = (await db.select().from(s.users).where(eq(s.users.email, email)))[0];
   if (existing) return existing;
-  return (
-    await db
-      .insert(s.users)
-      .values({ email, name: name ?? null, emailVerified: new Date() })
-      .returning()
-  )[0]!;
+  // Two first requests can race here (the toolbar and the page): the loser's insert is ignored and it reads the winner's row.
+  await db
+    .insert(s.users)
+    .values({ email, name: name ?? null, emailVerified: new Date() })
+    .onConflictDoNothing({ target: s.users.email });
+  return (await db.select().from(s.users).where(eq(s.users.email, email)))[0]!;
 }

@@ -9,7 +9,7 @@ import { ROLES } from '@/lib/roles';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Applied preview · Super Colour',
+  title: 'Applied preview',
   description:
     'A palette applied to a realistic interface: text, surfaces, buttons, links and borders, with the contrast of every combination shown and a derived dark counterpart.',
 };

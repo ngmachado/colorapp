@@ -2,6 +2,7 @@ import { Toolbar } from '@/components/toolbar';
 import { knowledge } from '@/lib/knowledge';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'About this release' };
 
 const TYPE_WORDS: Record<string, string> = {
   source: 'Sources',

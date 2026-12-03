@@ -15,7 +15,7 @@ import type { Source } from '@sca/knowledge';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Compare two colours · Super Colour',
+  title: 'Compare two colours',
   description:
     'Two sRGB colours side by side: values, named difference metrics with their conditions, WCAG contrast, and the records they came from.',
 };

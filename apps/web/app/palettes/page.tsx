@@ -10,7 +10,7 @@ import { documentedSets } from '@/lib/sets';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Documented palettes · Super Colour',
+  title: 'Documented palettes',
   description:
     'Every sourced set of colours in the collection: systems and their members, attributed pairs, and layerings. Each opens in the Laboratory. Sourced, not trending.',
 };
@@ -55,7 +55,8 @@ export default async function Palettes({ searchParams }: { searchParams: Promise
           </p>
         </div>
         <nav aria-label="Kind" className="flex flex-wrap gap-2 text-sm">
-          {KINDS.map(([id, label]) => (
+          {/* A kind with nothing documented is left out rather than offered as an empty filter. */}
+          {KINDS.filter(([id]) => id === 'all' || (counts[id] ?? 0) > 0).map(([id, label]) => (
             <Link
               key={id}
               href={id === 'all' ? '/palettes' : `/palettes?kind=${id}`}

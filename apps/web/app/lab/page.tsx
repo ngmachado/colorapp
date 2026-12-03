@@ -15,6 +15,7 @@ import { documentedSets } from '@/lib/sets';
 import { siteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Laboratory' };
 
 type Params = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);

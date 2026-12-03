@@ -15,6 +15,7 @@ import {
 } from '@/lib/records';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Dictionary' };
 
 type Params = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';

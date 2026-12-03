@@ -1,4 +1,4 @@
-export const metadata = { robots: { index: false, follow: false } };
+export const metadata = { title: 'Your account', robots: { index: false, follow: false } };
 import { KEY_LIMITS } from '@sca/db';
 import Link from 'next/link';
 import { Toolbar } from '@/components/toolbar';
