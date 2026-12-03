@@ -108,6 +108,8 @@ interface Props {
     weights?: number[];
     /** Intended text-on-background pairs, by column index. */
     pairs?: Pair[];
+    /** The hand-set opening palette: no rule drew it, so saving it untouched does not name the rule. */
+    opening?: boolean;
   };
   /** Citations for the sources the points rely on, for exports. */
   sources?: Record<string, SourceCitation>;
@@ -721,16 +723,14 @@ export function Columns({
   };
 
   async function save() {
+    // Undo restores the same array, so this holds until a draw or an edit replaces the opening palette.
+    const note = initial.opening && palette === initial.palette ? 'Opening palette' : undefined;
     if (localLibrary) {
-      const entry = addPalette(localStorage, {
-        palette,
-        structure,
-        seed,
-        locked,
-        labels,
-        weights,
-        sourceIds,
-      });
+      const entry = addPalette(
+        localStorage,
+        { palette, structure, seed, locked, labels, weights, sourceIds },
+        note,
+      );
       return setNotice(
         <>
           Saved in this browser as “{entry.note}”, with its locks, names and records.{' '}
@@ -742,7 +742,7 @@ export function Columns({
     }
     const res = await fetch('/api/palettes', {
       method: 'POST',
-      body: JSON.stringify({ palette, structure, seed, locked, labels, weights, sourceIds }),
+      body: JSON.stringify({ palette, structure, seed, locked, labels, weights, sourceIds, note }),
     });
     if (res.status === 401)
       return setNotice(
@@ -1065,7 +1065,7 @@ export function Columns({
         <button
           type="button"
           onClick={() => setShowKeys((k) => !k)}
-          className="btn w-9 px-0 font-mono"
+          className="btn w-9 justify-center px-0 font-mono"
           aria-expanded={showKeys}
           aria-label="Keyboard shortcuts"
           data-testid="keys-button"

@@ -7,6 +7,7 @@ import { signedIn } from '@/lib/current-user';
 import { knowledge } from '@/lib/knowledge';
 import { namePoints, sourceCitations } from '@/lib/palette-names';
 import { oklchOfHex } from '@/lib/contrast';
+import { isOpeningPalette, OPENING_PALETTE } from '@/lib/opening-palette';
 import { hexesIn } from '@/lib/lab-links';
 import { parsePalette, parseStateExtras } from '@/lib/palette-param';
 import { isRestricted, representationValue } from '@/lib/records';
@@ -18,13 +19,7 @@ export const dynamic = 'force-dynamic';
 type Params = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 const MAX_COLUMNS = 5;
-const START: Oklch[] = [
-  [0.885, 0, 0],
-  [0.762, 0.007, 174],
-  [0.535, 0.001, 17],
-  [0.64, 0.253, 349],
-  [0.664, 0.262, 354],
-];
+const START: Oklch[] = OPENING_PALETTE;
 
 export default async function Lab({ searchParams }: { searchParams: Promise<Params> }) {
   const sp = await searchParams;
@@ -45,7 +40,8 @@ export default async function Lab({ searchParams }: { searchParams: Promise<Para
   const structure = parsed.success && parsed.data !== 'mutation' ? parsed.data : 'triadic';
   const n = Number(one(sp.n));
   const seed = Number.isInteger(n) && n >= 0 ? n : 4027;
-  if (saved)
+  // The opening palette is set by hand, not drawn by a rule; a reload brings it back through the address.
+  if (saved && !isOpeningPalette(palette))
     note = `Loaded a saved palette (${structure}, seed ${seed}). Press space to generate from it.`;
 
   const seedId = one(sp.seed);
@@ -125,6 +121,7 @@ export default async function Lab({ searchParams }: { searchParams: Promise<Para
             labels,
             weights: saved && !from.length && !hexes.length ? extras.weights : undefined,
             pairs: saved ? extras.pairs : [],
+            opening: isOpeningPalette(palette),
           }}
           seedNote={note ?? 'Generate a palette. Lock the colours you like. Generate again.'}
           sets={documentedSets()}

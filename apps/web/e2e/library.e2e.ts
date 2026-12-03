@@ -22,7 +22,10 @@ test('the library asks for an account, then lists saved palettes and colours and
 
   await page.goto('/library');
   await expect(page.getByTestId('saved-palette')).toHaveCount(1);
-  await expect(page.getByTestId('saved-palette')).toContainText('analogous');
+  // The opening palette is set by hand, so the Library does not credit it to the selected rule.
+  await expect(page.getByTestId('saved-palette')).toContainText('opening palette, set by hand');
+  await expect(page.getByTestId('saved-palette')).not.toContainText('analogous');
+  await expect(page.getByLabel('Name of version 1')).toHaveValue('Opening palette');
   await expect(page.getByTestId('saved-colour')).toHaveCount(1);
   await expect(page.getByTestId('saved-colour')).toContainText('rebeccapurple');
 
@@ -32,7 +35,8 @@ test('the library asks for an account, then lists saved palettes and colours and
   await expect(page.getByLabel('Name of version 1')).toHaveValue('Autumn study');
 
   await page.getByRole('link', { name: 'Open in the Laboratory' }).click();
-  await expect(page.getByTestId('notice')).toContainText('Loaded a saved palette');
+  // Reopened, it is still the opening palette: no "Loaded a saved palette (analogous, …)" claim.
+  await expect(page.getByTestId('notice')).not.toContainText('Loaded a saved palette');
   await expect(page.getByTestId('structure')).toHaveValue('analogous');
   const reopened = await page
     .getByTestId('column')

@@ -38,7 +38,6 @@ const TOOLS = [
 
 export default function Home() {
   const k = knowledge();
-  const inv = k.inventory();
   // Record of the day: the published concept whose turn it is, by day number.
   const published = namePoints();
   const day = Math.floor(Date.now() / 86400000);
@@ -81,7 +80,7 @@ export default function Home() {
           ))}
         </Link>
         <div className="mx-12 mt-2.5 text-[0.8125rem] text-[var(--muted)]">
-          The starting palette of the Laboratory · 5 roles · triadic
+          The opening palette of the Laboratory · 5 roles
         </div>
 
         {pick && concept && concept.type === 'concept' ? (
@@ -177,9 +176,6 @@ export default function Home() {
             <Link href="/about">About this release</Link>
             {ACCOUNTS ? <Link href="/account">Your account</Link> : null}
           </div>
-          <span className="ml-auto self-end font-mono">
-            release {inv.content_version.slice(0, 8)} · self-hosted · no tracking
-          </span>
         </footer>
       </main>
     </>

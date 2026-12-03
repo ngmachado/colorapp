@@ -15,6 +15,7 @@ import {
 } from '@/lib/local-library';
 import { LibraryImport } from '@/components/library-import';
 import { stateParams } from '@/lib/palette-param';
+import { paletteLine } from '@/lib/opening-palette';
 
 /**
  * The Library when it lives in this browser: the same two sections as the server one, read from local
@@ -148,7 +149,7 @@ export function LocalLibrary({ signIn = false }: { signIn?: boolean }) {
                       Press Enter to rename
                     </span>
                     <span className="font-mono text-xs text-[var(--muted)]">
-                      {p.state.structure} · seed {p.state.seed} · {p.state.palette.length} roles
+                      {paletteLine(p.state)}
                     </span>
                   </span>
                   <Link href={`/lab?${stateParams(p.state)}`} className="btn">

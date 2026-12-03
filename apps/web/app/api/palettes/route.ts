@@ -71,7 +71,9 @@ export async function POST(req: Request) {
       ...(labels ? { labels } : {}),
       ...(sourceIds ? { sourceIds } : {}),
     },
-    `${structure.data} · seed ${seed}`,
+    typeof body.note === 'string' && body.note.trim()
+      ? body.note.trim().slice(0, 80)
+      : `${structure.data} · seed ${seed}`,
   );
   return Response.json(saved);
 }

@@ -9,6 +9,7 @@ import { ACCOUNTS } from '@/lib/accounts';
 import { Toolbar } from '@/components/toolbar';
 import { currentUser } from '@/lib/current-user';
 import { stateParams } from '@/lib/palette-param';
+import { paletteLine } from '@/lib/opening-palette';
 import type { ColourSnapshot, PaletteSnapshot } from '@/lib/library';
 
 export const dynamic = 'force-dynamic';
@@ -230,7 +231,7 @@ export default async function Library({
                         Press Enter to rename
                       </span>
                       <span className="font-mono text-xs text-[var(--muted)]">
-                        {v.snap.structure} · seed {v.snap.seed} · {v.snap.palette.length} roles
+                        {paletteLine(v.snap)}
                       </span>
                       <button type="submit" className="sr-only">
                         Rename

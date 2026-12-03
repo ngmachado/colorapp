@@ -337,7 +337,7 @@ export function Playground({
             ) : null}
           </div>
           <div
-            className="grid items-center gap-x-5 gap-y-2.5 text-sm sm:grid-cols-[180px_minmax(0,1fr)_minmax(0,1fr)_110px]"
+            className="grid items-center gap-x-5 gap-y-2.5 text-sm sm:grid-cols-[180px_minmax(0,1fr)_minmax(0,1fr)_max-content]"
             data-testid="structures"
           >
             <span className="text-xs tracking-[1px] text-[var(--muted)] uppercase">Rule</span>
