@@ -9,7 +9,6 @@
 | app        | Next.js server, SQLite in `/data`                                    | internal 3000 |
 | caddy      | TLS termination and reverse proxy                                    | 80, 443       |
 | litestream | continuous replication of `/data/app.sqlite` to the `backups` volume | none          |
-| mailpit    | local mail catcher for sign-in links                                 | 8025 (UI)     |
 
 Volumes: `data` (app.sqlite and WAL), `caddy` (certificates), `backups` (Litestream replica).
 
@@ -17,7 +16,7 @@ Volumes: `data` (app.sqlite and WAL), `caddy` (certificates), `backups` (Litestr
 
 1. Set `AUTH_SECRET` (`openssl rand -base64 32`) in the environment or a `.env` file next to the Compose file.
 2. Replace `localhost` in `deploy/Caddyfile` with the public hostname and remove `tls internal`.
-3. Replace mailpit: set `EMAIL_SERVER` to a real SMTP URL and `EMAIL_FROM` to a real sender, and drop the mailpit service.
+3. Sign-in: set `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET`, or `AUTH_RESEND_KEY` and `EMAIL_FROM` for the email link.
 4. Point Litestream at off-machine storage by editing `deploy/litestream.yml` (an S3-compatible bucket is one `url:` line).
 
 ## Backups

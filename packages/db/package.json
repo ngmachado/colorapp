@@ -16,11 +16,11 @@
     "knowledge": "tsx src/knowledge-cli.ts"
   },
   "dependencies": {
-    "@electric-sql/pglite": "^0.5.10",
+    "@electric-sql/pglite": "^0.6.1",
     "@sca/colour-engine": "workspace:*",
     "@sca/knowledge": "workspace:*",
     "better-sqlite3": "^12.6.0",
-    "drizzle-orm": "^0.44.7",
+    "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1",
     "yaml": "^2.9.1"
   },

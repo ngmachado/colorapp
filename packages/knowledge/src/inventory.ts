@@ -1,5 +1,5 @@
 import { sha256 } from '@noble/hashes/sha2.js';
-import { bytesToHex } from '@noble/hashes/utils.js';
+import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import { RECORD_TYPES, type KnowledgeRecord, type RecordType } from './schema';
 
 function canonical(value: unknown): string {
@@ -21,7 +21,7 @@ function canonical(value: unknown): string {
 /** Deterministic hash of the records' content. The same records always give the same version. */
 export function contentVersion(records: KnowledgeRecord[]): string {
   const sorted = [...records].sort((a, b) => a.id.localeCompare(b.id));
-  return bytesToHex(sha256(new TextEncoder().encode(canonical(sorted)))).slice(0, 16);
+  return bytesToHex(sha256(utf8ToBytes(canonical(sorted)))).slice(0, 16);
 }
 
 export interface Inventory {

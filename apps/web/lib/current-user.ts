@@ -2,16 +2,16 @@ import { appData, findOrCreateUser, type AppData } from '@sca/db';
 import { unstable_rethrow } from 'next/navigation';
 import { auth } from '@/auth';
 import { db } from '@/lib/db';
-import { ACCOUNTS } from '@/lib/accounts';
+import { ACCOUNTS, LOCAL_USER } from '@/lib/accounts';
 
 const LOCAL_EMAIL = 'local@localhost';
 
 /**
- * With AUTH_DISABLED=1 every request acts as one fixed local user, so the app can be checked without mail.
- * Refused in production builds: the flag only works under `next dev`.
+ * With AUTH_DISABLED=1 every request acts as one fixed local user, so the app can be checked without signing in.
+ * Only under `next dev` and on the embedded database (see LOCAL_USER).
  */
 async function localUser(): Promise<{ id: string; email: string | null } | null> {
-  if (process.env.AUTH_DISABLED !== '1' || process.env.NODE_ENV === 'production') return null;
+  if (!LOCAL_USER) return null;
   const user = await findOrCreateUser(await db(), LOCAL_EMAIL, 'Local user');
   return { id: user.id, email: user.email };
 }

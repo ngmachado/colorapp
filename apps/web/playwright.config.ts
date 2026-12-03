@@ -37,8 +37,9 @@ export default defineConfig({
       timeout: 120000,
     },
     {
-      // VERCEL=1 hides the SMTP fallback. An invalid DB URL verifies that accounts-off pages never open a database.
-      command: `${env.replace('pglite://memory', 'unavailable://accounts-off')} VERCEL=1 NEXT_DIST_DIR=.next-local pnpm exec next dev -p ${localPort}`,
+      // No sign-in method and no test login, so accounts are off. An invalid DB URL verifies that accounts-off
+      // pages never open a database.
+      command: `AUTH_DISABLED=0 DATABASE_URL=unavailable://accounts-off AUTH_SECRET=e2e-secret NEXT_DIST_DIR=.next-local pnpm exec next dev -p ${localPort}`,
       port: localPort,
       reuseExistingServer: !process.env.CI,
       timeout: 120000,

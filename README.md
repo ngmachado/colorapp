@@ -10,21 +10,20 @@ pnpm check                    # lint, typecheck, test, validate content
 pnpm e2e                      # browser tests with axe (Playwright, Chromium and WebKit)
 pnpm starter                  # run the 10,000-candidate starter experiment into apps/web/data/starter
 pnpm content:build            # compile content/knowledge into data/knowledge-<version>.sqlite
-docker compose up --build     # self-host: app, Postgres, Caddy (https://localhost, self-signed); sign-in mails at http://localhost:8025
+docker compose up --build     # self-host: app, Postgres, Caddy (https://localhost, self-signed)
 ```
 
 ## Environment
 
-| Variable                | Purpose                                                                                                               | Default                                      |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| `DATABASE_URL`          | User data: `postgres://…` (Neon in production), `pglite://data/pg` (embedded, development), `pglite://memory` (tests) | `pglite://data/pg`                           |
-| `DATABASE_URL_UNPOOLED` | Direct (non-pooled) Neon URL, used only for migrations                                                                | unset: migrations use `DATABASE_URL`         |
-| `AUTH_RESEND_KEY`       | Resend API key for sign-in mail in production; unset means SMTP via `EMAIL_SERVER`                                    | unset                                        |
-| `AUTH_SECRET`           | Signs session cookies; generate with `openssl rand -base64 32`                                                        | dev-only value in Compose                    |
-| `EMAIL_SERVER`          | SMTP URL for magic-link mail                                                                                          | `smtp://localhost:1025` (mailpit in Compose) |
-| `EMAIL_FROM`            | Sender address                                                                                                        | `Super Colour <noreply@localhost>`           |
+| Variable                | Purpose                                                                                                               | Default                              |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `DATABASE_URL`          | User data: `postgres://…` (Neon in production), `pglite://data/pg` (embedded, development), `pglite://memory` (tests) | `pglite://data/pg`                   |
+| `DATABASE_URL_UNPOOLED` | Direct (non-pooled) Neon URL, used only for migrations                                                                | unset: migrations use `DATABASE_URL` |
+| `AUTH_RESEND_KEY`       | Resend API key for the email sign-in link; unset means no email sign-in                                               | unset                                |
+| `AUTH_SECRET`           | Signs session cookies; generate with `openssl rand -base64 32`                                                        | dev-only value in Compose            |
+| `EMAIL_FROM`            | Sender address for the Resend sign-in link                                                                            | `Super Colour <noreply@localhost>`   |
 
-To check the app without mail, put `AUTH_DISABLED=1` in `apps/web/.env`: every request then acts as one local user (development only; production builds ignore it). Sign-in is otherwise by email magic link. Sessions are stored in the database. Deleting an account cascades through every row the user owns.
+For local development, put `AUTH_DISABLED=1` in `apps/web/.env`: every request then acts as one local user, `local@localhost` (development only; production builds ignore it). Elsewhere sign-in is Google, plus an email link when a Resend key is set. Sessions are stored in the database. Deleting an account cascades through every row the user owns.
 
 ## Documents
 
@@ -66,7 +65,7 @@ The app runs without accounts. With no `AUTH_GOOGLE_*` or `AUTH_RESEND_KEY` set 
 
 Zero-cost setup: Vercel Hobby, Neon free tier, Resend free tier. The knowledge base is built during the Vercel build and shipped read-only inside the function; only user data lives in Postgres.
 
-1. The repo is linked to a Neon project (`.neon`, `neon.ts`). `pnpm env:pull` pulls `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` into `apps/web/.env.local`; `neon deploy` applies `neon.ts`.
+1. The repo is linked to a Neon project (`.neon`, `neon.ts`). `pnpm env:pull` pulls `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` into the root `.env.local`, for working on the Neon database directly; `neon deploy` applies `neon.ts`. The app never reads that file: `pnpm dev` uses its own embedded Postgres, so the development user `local@localhost` stays on this machine. Do not put the Neon URL in `apps/web/.env.local`.
 2. Create a Google OAuth client (Google Cloud console → APIs & Services → Credentials → OAuth client ID, type Web application) with the authorised redirect URI `https://<your-domain>/api/auth/callback/google`, and publish the consent screen so anyone can sign in. Optionally also a Resend API key with a verified domain for the email link.
 3. Import the repository in Vercel with **Root Directory** `apps/web`. No `vercel.json` is needed: the app's `build` script compiles the knowledge base before `next build`, so the function always ships a release.
 4. Set the environment variables: `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `AUTH_SECRET` (`openssl rand -base64 32`), `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`; and, for the email link, `AUTH_RESEND_KEY` and `EMAIL_FROM`.

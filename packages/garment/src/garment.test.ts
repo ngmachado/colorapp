@@ -1,5 +1,5 @@
 import { sha256 } from '@noble/hashes/sha2.js';
-import { bytesToHex } from '@noble/hashes/utils.js';
+import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import { describe, expect, test } from 'vitest';
 import { applyPalette, renderPreset, renderSvg, type Palette } from './apply';
 import { MEASUREMENTS, roleAdjacency, roleShares, targetVsMeasured } from './measure';
@@ -39,7 +39,7 @@ describe('regions are stable', () => {
 
 describe('measurements', () => {
   test('were measured from the current SVG sources', () => {
-    const hash = bytesToHex(sha256(new TextEncoder().encode(SVG.front + SVG.back))).slice(0, 16);
+    const hash = bytesToHex(sha256(utf8ToBytes(SVG.front + SVG.back))).slice(0, 16);
     expect(
       MEASUREMENTS.svgHash,
       'run `pnpm --filter @sca/garment asset` after editing assets/*.svg',

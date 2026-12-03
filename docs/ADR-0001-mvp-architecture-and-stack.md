@@ -280,7 +280,7 @@ The self-hosted SQLite plan above is superseded for the app database. The decide
 - **Production:** Neon free tier over `DATABASE_URL=postgres://…`, node-postgres driver. Compute suspends between requests; the project never pauses.
 - **Development:** PGlite, an embedded Postgres, in `apps/web/data/pg`. Nothing to install.
 - **Tests and browser tests:** PGlite in memory (`pglite://memory`).
-- **Sign-in mail:** Auth.js Resend provider when `AUTH_RESEND_KEY` is set, SMTP (Mailpit) otherwise.
+- **Sign-in:** Google; an email link through the Auth.js Resend provider only when `AUTH_RESEND_KEY` is set. SMTP and Mailpit were removed on 2026-12-03 (unused).
 - **Knowledge release:** still read-only SQLite, built during the Vercel build and traced into the function as `data/knowledge-current.sqlite`.
 - **Schema:** reduced to what the app uses. Experiment, evaluation and job tables left with the dropped scope and can return from git history when experiments do.
 

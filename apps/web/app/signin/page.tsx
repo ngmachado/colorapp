@@ -165,7 +165,7 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<P
                 className="grid gap-2"
                 action={async (formData: FormData) => {
                   'use server';
-                  await signIn(EMAIL_PROVIDER ?? 'nodemailer', {
+                  await signIn('resend', {
                     email: String(formData.get('email')),
                     redirectTo: safePath(formData.get('next')),
                   });

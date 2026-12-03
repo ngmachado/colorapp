@@ -17,19 +17,19 @@
     "content:check": "pnpm --filter @sca/db knowledge validate",
     "content:build": "pnpm --filter @sca/db knowledge build",
     "e2e": "pnpm --filter @sca/web e2e",
-    "env:pull": "neon env pull && cp .env.local apps/web/.env.local",
+    "env:pull": "neon env pull",
     "check:vercel-output": "node scripts/check-vercel-output.mjs"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.0",
-    "@types/node": "^22.19.0",
-    "eslint": "^9.39.0",
-    "globals": "^16.4.0",
-    "prettier": "^3.6.2",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.48.0",
-    "vitest": "^3.2.4"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
@@ -38,8 +38,8 @@
     ]
   },
   "dependencies": {
-    "@neon/config": "^1.9.2",
-    "@neon/env": "^1.6.3"
+    "@neon/config": "^1.14.16",
+    "@neon/env": "^2.1.19"
   },
   "license": "MIT"
 }

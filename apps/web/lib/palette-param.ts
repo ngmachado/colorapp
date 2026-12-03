@@ -11,6 +11,18 @@ export function parsePalette(s: string | undefined): Oklch[] | null {
   return triples as Oklch[];
 }
 
+const q4 = (n: number) => Number(n.toFixed(4));
+
+/**
+ * The palette at the precision the address and the Library keep (four decimals), so what is shown, saved and
+ * shared reopens to the same colours. A hue that rounds up to 360 becomes 0. Returns the same array when nothing
+ * changes, so identity checks on an untouched palette still hold.
+ */
+export function quantizePalette(p: Oklch[]): Oklch[] {
+  const q = p.map(([l, c, h]) => [q4(l), q4(c), q4(h) % 360] as Oklch);
+  return q.every((c, i) => c.every((v, j) => v === p[i]![j])) ? p : q;
+}
+
 export function paletteParam(p: Oklch[]): string {
   return p.map((c) => c.map((n) => n.toFixed(4)).join(',')).join(';');
 }

@@ -2,24 +2,19 @@ import { DrizzleAdapter } from '@auth/drizzle-adapter';
 import { schema } from '@sca/db';
 import NextAuth, { type NextAuthConfig } from 'next-auth';
 import Google from 'next-auth/providers/google';
-import Nodemailer from 'next-auth/providers/nodemailer';
 import Resend from 'next-auth/providers/resend';
 import { dbUnchecked } from '@/lib/db';
 
 /**
  * Sign-in methods, each present only when configured:
  * Google when AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET are set (the public site's method: no mail, no domain);
- * an email link through Resend when AUTH_RESEND_KEY is set, or over SMTP in development (Mailpit).
+ * an email link through Resend when AUTH_RESEND_KEY is set.
  * Sessions live in the database so they are revoked when a user is deleted.
  * Required everywhere: AUTH_SECRET, DATABASE_URL.
  */
 const from = process.env.EMAIL_FROM ?? 'Super Colour <noreply@localhost>';
 export const GOOGLE = !!(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET);
-export const EMAIL_PROVIDER = process.env.AUTH_RESEND_KEY
-  ? 'resend'
-  : process.env.EMAIL_SERVER || !process.env.VERCEL
-    ? 'nodemailer'
-    : null;
+export const EMAIL_PROVIDER = process.env.AUTH_RESEND_KEY ? ('resend' as const) : null;
 
 function providers(): NextAuthConfig['providers'] {
   const list: NextAuthConfig['providers'] = [];
@@ -33,8 +28,6 @@ function providers(): NextAuthConfig['providers'] {
       }),
     );
   if (EMAIL_PROVIDER === 'resend') list.push(Resend({ apiKey: process.env.AUTH_RESEND_KEY, from }));
-  else if (EMAIL_PROVIDER === 'nodemailer')
-    list.push(Nodemailer({ server: process.env.EMAIL_SERVER ?? 'smtp://localhost:1025', from }));
   return list;
 }
 

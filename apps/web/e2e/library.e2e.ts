@@ -49,3 +49,25 @@ test('the library asks for an account, then lists saved palettes and colours and
   await page.getByTestId('delete-palette').click();
   await expect(page.getByTestId('saved-palette')).toHaveCount(0);
 });
+
+test('a drawn palette reopens from the Library with exactly the colours it was saved with', async ({
+  page,
+}) => {
+  await page.goto('/api/test/login?email=library-drawn@example.com');
+  await page.goto('/lab?structure=analogous');
+  const columns = page.getByTestId('column');
+  for (const n of [1, 2, 3]) {
+    await page.getByTestId('draw').click();
+    await expect(page.getByTestId('counter')).toContainText(`generation ${n}`);
+  }
+  const hexes = await columns.evaluateAll((els) => els.map((e) => e.getAttribute('data-hex')));
+  await page.getByTestId('save').click();
+  await expect(page.getByTestId('notice')).toContainText('Saved as version 1');
+
+  await page.goto('/library');
+  await expect(page.getByTestId('saved-palette')).toContainText('analogous · seed');
+  await page.getByRole('link', { name: 'Open in the Laboratory' }).click();
+  await expect(page.getByTestId('notice')).toContainText('Loaded a saved palette');
+  const reopened = await columns.evaluateAll((els) => els.map((e) => e.getAttribute('data-hex')));
+  expect(reopened).toEqual(hexes);
+});

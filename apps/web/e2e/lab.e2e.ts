@@ -22,7 +22,12 @@ test('space draws a new candidate, a locked column keeps its colour, and the dra
   await page.keyboard.press('Space');
   await expect(page.getByTestId('counter')).toContainText('generation 2');
   const second = await columns.evaluateAll((els) => els.map((e) => e.getAttribute('data-hex')));
-  await page.getByTestId('filmstrip').getByRole('button').nth(1).click();
+  // Keyboard, not a click: the Next.js dev overlay's container sits over the bottom-left of the strip in development.
+  await page.getByTestId('filmstrip').getByRole('button', { name: 'Generation 2' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.getByTestId('filmstrip').getByRole('button', { name: 'Generation 2' }),
+  ).toHaveCSS('outline-style', 'solid');
   const restored = await columns.evaluateAll((els) => els.map((e) => e.getAttribute('data-hex')));
   expect(restored).toEqual(after);
   expect(second).not.toEqual(after);

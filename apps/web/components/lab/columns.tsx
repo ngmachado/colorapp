@@ -42,7 +42,7 @@ import { nearestPoint, type NamePoint } from '@/lib/nearest';
 import { groupLabel } from '@/lib/records';
 import { hexesIn } from '@/lib/lab-links';
 import { addPalette } from '@/lib/local-library';
-import { stateParams, type Oklch, type Pair } from '@/lib/palette-param';
+import { quantizePalette, stateParams, type Oklch, type Pair } from '@/lib/palette-param';
 import type { SourceCitation } from '@/lib/palette-names';
 import type { ColourSet } from '@/lib/systems';
 
@@ -283,7 +283,13 @@ export function Columns({
   sources = {},
   site = '',
 }: Props) {
-  const [palette, setPalette] = useState<Oklch[]>(initial.palette);
+  const [palette, setPaletteState] = useState<Oklch[]>(() => quantizePalette(initial.palette));
+  // Every change lands at the address's precision, so a saved or shared palette reopens to the same hex values.
+  const setPalette = useCallback(
+    (v: Oklch[] | ((p: Oklch[]) => Oklch[])) =>
+      setPaletteState((prev) => quantizePalette(typeof v === 'function' ? v(prev) : v)),
+    [],
+  );
   const [sourceIds, setSourceIds] = useState<(string | null)[]>(
     initial.sourceIds ?? initial.palette.map(() => null),
   );
@@ -519,7 +525,7 @@ export function Columns({
   function addColumn() {
     if (palette.length >= ROLES.length) return;
     const nextRoles = ROLES.slice(0, palette.length + 1);
-    let added: Oklch | null = null;
+    let added: Oklch | null;
     try {
       const base = structure === 'source-led' ? 'free-form' : structure;
       const params = paramsFor(

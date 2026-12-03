@@ -460,7 +460,7 @@ export function CompareTray({
   const em = (units: number | null | undefined, upm: number) =>
     units === null || units === undefined ? 'not in the file' : `${asEm(units, upm).toFixed(3)} em`;
   const perLine = (r: Extract<Read, { status: 'read' }>) => {
-    let avg = 0;
+    let avg: number;
     try {
       avg = r.averageAdvance(bodyPx);
     } catch {

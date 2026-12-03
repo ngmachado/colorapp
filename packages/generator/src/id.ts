@@ -1,5 +1,5 @@
 import { sha256 } from '@noble/hashes/sha2.js';
-import { bytesToHex } from '@noble/hashes/utils.js';
+import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import { GENERATOR_VERSION, type GeneratorParams } from './types';
 
 function canonical(value: unknown): string {
@@ -37,5 +37,5 @@ export function candidateId(
     paramsKey(params),
     index,
   ].join('|');
-  return bytesToHex(sha256(new TextEncoder().encode(text))).slice(0, 16);
+  return bytesToHex(sha256(utf8ToBytes(text))).slice(0, 16);
 }

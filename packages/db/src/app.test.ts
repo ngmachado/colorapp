@@ -84,7 +84,7 @@ describe('personal data', () => {
     });
     expect(await alice.deleteAccount()).toBe(1);
     expect(await db.select().from(s.users)).toHaveLength(1);
-    expect(appData(db, aliceId).counts()).resolves.toEqual({
+    await expect(appData(db, aliceId).counts()).resolves.toEqual({
       projects: 0,
       projectVersions: 0,
       apiKeys: 0,
